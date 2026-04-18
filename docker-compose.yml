@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - ADMIN_KEY=${ADMIN_KEY:-changeme}
+      - DB_PATH=/data/quizer.db
+      # Optional: restrict CORS to frontend origin
+      - FRONTEND_URL=${FRONTEND_URL:-}
+    volumes:
+      - db_data:/data
+    networks:
+      - quizer_net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Set to your public backend URL, e.g. https://api.yourhost.com
+        # Leave empty to use same-origin (when reverse-proxied)
+        - VITE_BACKEND_URL=${VITE_BACKEND_URL:-}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - quizer_net
+    restart: unless-stopped
+
+networks:
+  quizer_net:
+    driver: bridge
+
+volumes:
+  db_data:
