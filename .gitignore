@@ -1,0 +1,37 @@
+node_modules/
+.DS_Store
+
+# gcloud: tokens and account settings (gcloud/env.sh keeps them here)
+gcloud/.config/
+# Your project ID; gcloud/config.env.example is the template
+gcloud/config.env
+
+# Terraform: state holds the admin key, so it stays local
+infra/**/.terraform/
+infra/.build/
+infra/**/*.tfstate
+infra/**/*.tfstate.*
+
+# Build output
+app/frontend/dist/
+app/backend/public/
+infra/tfplan
+
+# Teaching workspace (/teach): personal study notes, not part of the project
+/MISSION.md
+/RESOURCES.md
+/NOTES.md
+/GLOSSARY.md
+/lessons/
+/reference/
+/assets/
+/learning-records/
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Local notes, not part of the submission
+app/frontend/README.md
+gcloud/README.md
