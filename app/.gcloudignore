@@ -1,0 +1,7 @@
+# Files `gcloud builds submit` does not upload to Cloud Build.
+**/node_modules/
+frontend/dist/
+backend/public/
+backend/tests/
+frontend/src/__tests__/
+.env
